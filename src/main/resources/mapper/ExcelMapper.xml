@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.enterprise.canteen.mapper.ExcelMapper">
+
+    <select id="selectDishExportList" resultType="com.enterprise.canteen.vo.excel.DishExportVO">
+        SELECT d.dish_code AS dishCode,
+               d.dish_name AS dishName,
+               dc.category_name AS categoryName,
+               ds.spec_name AS specName,
+               d.price AS price,
+               d.status AS status,
+               d.description AS description,
+               d.image_url AS imageUrl
+        FROM dish d
+        LEFT JOIN dish_category dc ON d.category_id = dc.id
+        LEFT JOIN dish_spec ds ON d.spec_id = ds.id
+        WHERE d.deleted = 0
+        ORDER BY d.id ASC
+    </select>
+
+    <select id="selectIngredientExportList" resultType="com.enterprise.canteen.vo.excel.IngredientExportVO">
+        SELECT ingredient_code AS ingredientCode,
+               ingredient_name AS ingredientName,
+               unit AS unit,
+               status AS status
+        FROM ingredient
+        WHERE deleted = 0
+        ORDER BY id ASC
+    </select>
+
+    <select id="selectDishIngredientExportList" resultType="com.enterprise.canteen.vo.excel.DishIngredientExportVO">
+        SELECT d.dish_name AS dishName,
+               i.ingredient_name AS ingredientName,
+               di.weight AS weight,
+               di.unit AS unit,
+               di.remark AS remark
+        FROM dish_ingredient di
+        INNER JOIN dish d ON di.dish_id = d.id
+        INNER JOIN ingredient i ON di.ingredient_id = i.id
+        WHERE di.deleted = 0
+        ORDER BY di.dish_id ASC, di.id ASC
+    </select>
+
+    <select id="selectDishNutritionExportList" resultType="com.enterprise.canteen.vo.excel.DishNutritionExportVO">
+        SELECT d.dish_name AS dishName,
+               dn.total_energy AS totalEnergy,
+               dn.total_protein AS totalProtein,
+               dn.total_fat AS totalFat,
+               dn.total_carbohydrate AS totalCarbohydrate,
+               dn.total_sodium AS totalSodium,
+               dn.total_calcium AS totalCalcium,
+               dn.total_iron AS totalIron,
+               dn.total_vitamin_c AS totalVitaminC,
+               dn.total_dietary_fiber AS totalDietaryFiber
+        FROM dish_nutrition dn
+        INNER JOIN dish d ON dn.dish_id = d.id
+        WHERE dn.deleted = 0
+        ORDER BY dn.id ASC
+    </select>
+</mapper>

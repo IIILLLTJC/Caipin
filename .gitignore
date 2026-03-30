@@ -1,0 +1,12 @@
+*.class
+*.log
+*.tmp
+*.swp
+/.idea/
+/.vscode/
+/target/
+/out/
+/uploads/*
+!/uploads/.gitkeep
+/.mvn/
+application-local.yml

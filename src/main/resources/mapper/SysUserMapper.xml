@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.enterprise.canteen.mapper.SysUserMapper">
+
+    <resultMap id="SysUserResultMap" type="com.enterprise.canteen.entity.SysUser">
+        <id column="id" property="id" />
+        <result column="username" property="username" />
+        <result column="password" property="password" />
+        <result column="nickname" property="nickname" />
+        <result column="status" property="status" />
+        <result column="created_time" property="createdTime" />
+        <result column="updated_time" property="updatedTime" />
+    </resultMap>
+
+    <select id="selectByUsername" resultMap="SysUserResultMap">
+        SELECT id,
+               username,
+               password,
+               nickname,
+               status,
+               created_time,
+               updated_time
+        FROM sys_user
+        WHERE username = #{username}
+          AND deleted = 0
+        LIMIT 1
+    </select>
+
+    <select id="selectById" resultMap="SysUserResultMap">
+        SELECT id,
+               username,
+               password,
+               nickname,
+               status,
+               created_time,
+               updated_time
+        FROM sys_user
+        WHERE id = #{id}
+          AND deleted = 0
+        LIMIT 1
+    </select>
+</mapper>

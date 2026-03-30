@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: enterprise-canteen-management-system
+  profiles:
+    active: dev
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+mybatis:
+  mapper-locations: classpath*:mapper/*.xml
+  type-aliases-package: com.enterprise.canteen.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+logging:
+  config: classpath:logback-spring.xml
+  level:
+    com.enterprise.canteen: info
+    org.mybatis: info
+
+app:
+  upload:
+    base-dir: uploads
+    image-sub-dir: images
+    access-url-prefix: /uploads/
+    allowed-image-extensions:
+      - jpg
+      - jpeg
+      - png
+      - gif
+      - bmp
+      - webp

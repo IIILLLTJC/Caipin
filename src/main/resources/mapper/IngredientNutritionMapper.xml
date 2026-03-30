@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.enterprise.canteen.mapper.IngredientNutritionMapper">
+
+    <resultMap id="IngredientNutritionResultMap" type="com.enterprise.canteen.entity.IngredientNutrition">
+        <id column="id" property="id" />
+        <result column="ingredient_id" property="ingredientId" />
+        <result column="nutrition_basis" property="nutritionBasis" />
+        <result column="energy" property="energy" />
+        <result column="protein" property="protein" />
+        <result column="fat" property="fat" />
+        <result column="carbohydrate" property="carbohydrate" />
+        <result column="sodium" property="sodium" />
+        <result column="calcium" property="calcium" />
+        <result column="iron" property="iron" />
+        <result column="vitamin_c" property="vitaminC" />
+        <result column="dietary_fiber" property="dietaryFiber" />
+        <result column="deleted" property="deleted" />
+        <result column="created_by" property="createdBy" />
+        <result column="updated_by" property="updatedBy" />
+        <result column="created_time" property="createdTime" />
+        <result column="updated_time" property="updatedTime" />
+    </resultMap>
+
+    <sql id="IngredientNutritionColumns">
+        id,
+        ingredient_id,
+        nutrition_basis,
+        energy,
+        protein,
+        fat,
+        carbohydrate,
+        sodium,
+        calcium,
+        iron,
+        vitamin_c,
+        dietary_fiber,
+        deleted,
+        created_by,
+        updated_by,
+        created_time,
+        updated_time
+    </sql>
+
+    <select id="selectByIngredientId" resultMap="IngredientNutritionResultMap">
+        SELECT <include refid="IngredientNutritionColumns" />
+        FROM ingredient_nutrition
+        WHERE ingredient_id = #{ingredientId}
+          AND deleted = 0
+        LIMIT 1
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO ingredient_nutrition (
+            ingredient_id,
+            nutrition_basis,
+            energy,
+            protein,
+            fat,
+            carbohydrate,
+            sodium,
+            calcium,
+            iron,
+            vitamin_c,
+            dietary_fiber,
+            deleted,
+            created_by,
+            updated_by,
+            created_time,
+            updated_time
+        ) VALUES (
+            #{ingredientId},
+            #{nutritionBasis},
+            #{energy},
+            #{protein},
+            #{fat},
+            #{carbohydrate},
+            #{sodium},
+            #{calcium},
+            #{iron},
+            #{vitaminC},
+            #{dietaryFiber},
+            #{deleted},
+            #{createdBy},
+            #{updatedBy},
+            #{createdTime},
+            #{updatedTime}
+        )
+    </insert>
+
+    <update id="updateByIngredientId">
+        UPDATE ingredient_nutrition
+        SET nutrition_basis = #{nutritionBasis},
+            energy = #{energy},
+            protein = #{protein},
+            fat = #{fat},
+            carbohydrate = #{carbohydrate},
+            sodium = #{sodium},
+            calcium = #{calcium},
+            iron = #{iron},
+            vitamin_c = #{vitaminC},
+            dietary_fiber = #{dietaryFiber},
+            updated_by = #{updatedBy},
+            updated_time = #{updatedTime}
+        WHERE ingredient_id = #{ingredientId}
+          AND deleted = 0
+    </update>
+</mapper>
